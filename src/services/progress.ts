@@ -12,15 +12,18 @@ export const createProgress = async (body: CreateProgress) => {
 };
 
 export const getProgress = async (params: GetProgressParams = {}) => {
-  const query: GetProgressParams = {
-    habitId: params.habitId,
-  };
+  const query: Record<string, unknown> = {};
+
+  if (params.habitId) {
+    query.habitId = params.habitId;
+  }
   if (params.date) {
     query.date = params.date;
   }
-  if (params.isCompleted) {
+  if (params.isCompleted !== undefined) {
     query.isCompleted = params.isCompleted;
   }
+
   const item = await ProgressCollection.find(query);
   return item;
 };
